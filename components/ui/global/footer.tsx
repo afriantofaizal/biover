@@ -105,6 +105,7 @@ const Footer = ({
                                 {/* Logo */}
                                 <a href={logo.url} className="flex items-center gap-2">
                                     <Image
+                                    loading="eager"
                                     src={logoSrc}
                                     className={cn("h-auto max-h-12 w-auto", logo.className)}
                                     alt={logo.alt}

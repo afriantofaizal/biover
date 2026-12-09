@@ -122,6 +122,7 @@ const ProductBioverAbis = (props: Props) => {
                 className="flex w-full items-center justify-center lg:w-1/2">
                     <div className="relative w-full">
                         <Image
+                            loading="eager"
                             src={product.image.src}
                             alt={product.image.alt}
                             priority

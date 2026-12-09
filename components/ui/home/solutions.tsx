@@ -169,6 +169,7 @@ function SolutionRow({
               bg-muted'>
 
                 <Image
+                    loading="eager"
                     src={item.image}
                     alt={item.imageAlt}
                     fill

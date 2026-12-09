@@ -58,6 +58,7 @@ const AboutCompany = (props: Props) => {
                           className='basis-1/3'
                     >
                         <Image
+                            loading="eager"
                             src={image.src}
                             alt={image.alt}
                             priority

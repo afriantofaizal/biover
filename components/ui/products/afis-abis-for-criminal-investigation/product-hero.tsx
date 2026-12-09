@@ -54,6 +54,7 @@ const HeroAfisAbis = (props: Props) => {
                 "
             >
                 <Image
+                loading="eager"
                 src={image.src}
                 alt={image.alt}
                 priority

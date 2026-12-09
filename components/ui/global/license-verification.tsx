@@ -95,6 +95,7 @@ const LicenseVerification = (props: Props) => {
                     <FadeUp controlled duration={0.8} distance={30} >
                         <h2
                         className="
+                            text-white
                             text-3xl
                             font-medium
                             tracking-tight
@@ -167,6 +168,7 @@ const LicenseVerification = (props: Props) => {
                         >
 
                             <Image
+                            loading="eager"
                             src={logo.src}
                             className={cn(
                                 'h-auto max-h-8 w-auto',

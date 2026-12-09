@@ -246,6 +246,7 @@ function ProductCard({
        * ===================================================== */}
 
       <Image
+        loading="eager"
         src={product.image}
         alt={product.title}
         fill

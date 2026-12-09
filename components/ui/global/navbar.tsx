@@ -211,6 +211,7 @@ const Navbar = ({
                     >
 
                         <Image
+                        loading="eager"
                         src={logoSrc}
                         className={cn(
                             'h-auto max-h-8 w-auto',
@@ -268,6 +269,7 @@ const Navbar = ({
                 >
 
                     <Image
+                    loading="eager"
                     src={logoSrc}
                     className={cn(
                         'h-auto max-h-8 w-auto',
@@ -307,6 +309,7 @@ const Navbar = ({
                           className="flex items-center gap-2"
                         >
                           <Image
+                            loading="eager"
                             src={logoSrc}
                             className={cn(
                               'h-auto max-h-8 w-auto',
@@ -398,6 +401,7 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
 
                 <div className="overflow-hidden rounded-md">
                     <Image
+                      loading="eager"
                       src={gettingStarted.image}
                       alt={gettingStarted.imageAlt}
                       className="h-auto w-full object-cover"
