@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import {
   Field,
-  FieldError,
   FieldGroup,
   FieldSet,
 } from '@/components/ui/field'
@@ -54,7 +53,7 @@ const LicenseVerification = (props: Props) => {
   }
 
   return (
-    <section className='relative min-h-screen overflow-hidden'>
+    <section className='dark scheme-dark relative min-h-screen overflow-hidden bg-background text-foreground'>
         {/* ===================================================== 
         * BACKGROUND 
         * ===================================================== */}
@@ -95,7 +94,6 @@ const LicenseVerification = (props: Props) => {
                     <FadeUp controlled duration={0.8} distance={30} >
                         <h2
                         className="
-                            text-white
                             text-3xl
                             font-medium
                             tracking-tight
