@@ -101,9 +101,10 @@ const ContactForm = () => {
     )
 
   return (
-    <>
-    <Toaster position="top-center" richColors />
     <Stagger stagger={0.12} delay={0.15} className="w-full">
+      {/* Kept inside: Toaster renders an element, which would otherwise take
+          its own column in the parent grid. */}
+      <Toaster position="top-center" richColors />
       {/* method="post" keeps personal details out of the URL if the form is
           submitted before JavaScript is ready. */}
       <form
@@ -221,7 +222,6 @@ const ContactForm = () => {
         </FieldSet>
       </form>
     </Stagger>
-    </>
   )
 }
 
