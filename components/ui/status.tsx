@@ -23,10 +23,10 @@ export const StatusIndicator = ({ className, ...props }: StatusIndicatorProps) =
   <span className={cn("relative flex h-2 w-2", className)} {...(props as any)}>
     <span
       className={cn(
-        "absolute inline-flex h-full w-full animate-ping rounded-full opacity-75",
+        "absolute inline-flex h-full w-full animate-ping motion-reduce:animate-none rounded-full opacity-75",
         "group-[.online]:bg-emerald-500",
         "group-[.offline]:bg-red-500",
-        "group-[.maintenance]:bg-blue-500",
+        "group-[.maintenance]:bg-brand",
         "group-[.degraded]:bg-amber-500",
       )}
     />
@@ -35,7 +35,7 @@ export const StatusIndicator = ({ className, ...props }: StatusIndicatorProps) =
         "relative inline-flex h-2 w-2 rounded-full",
         "group-[.online]:bg-emerald-500",
         "group-[.offline]:bg-red-500",
-        "group-[.maintenance]:bg-blue-500",
+        "group-[.maintenance]:bg-brand",
         "group-[.degraded]:bg-amber-500",
       )}
     />

@@ -1,0 +1,299 @@
+{
+  "about-biover": {
+    "hash": "5484f5d6",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080
+    ]
+  },
+  "biometric": {
+    "hash": "fafbf438",
+    "widths": [
+      128,
+      256,
+      384,
+      554
+    ]
+  },
+  "biover-logo-dark": {
+    "hash": "40a4cea0",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "biover-logo-light": {
+    "hash": "a4d2ea05",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "adint-data-optimization": {
+    "hash": "d013bd8e",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1600
+    ]
+  },
+  "adint-data-optimization1": {
+    "hash": "0938b764",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1024
+    ]
+  },
+  "adint-mass-collection": {
+    "hash": "24c0cbf9",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      800
+    ]
+  },
+  "adint-mass-collection1": {
+    "hash": "a004d16b",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1200
+    ]
+  },
+  "afis-abis": {
+    "hash": "43a3ab2b",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "afis-abis1": {
+    "hash": "9e860dad",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080
+    ]
+  },
+  "biometric-identification-kit": {
+    "hash": "f48043e9",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1024
+    ]
+  },
+  "biometric-identification-kit1": {
+    "hash": "fe0120b6",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "biometric-identification-kit2": {
+    "hash": "934e350f",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1650
+    ]
+  },
+  "biometric-registration-kit": {
+    "hash": "aef379e4",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080
+    ]
+  },
+  "biometric-registration-kit1": {
+    "hash": "1a3e8264",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "biometric-registration-kit2": {
+    "hash": "1a53ae4d",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "biover-abis": {
+    "hash": "3f0ff0cf",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1920
+    ]
+  },
+  "biover-abis1": {
+    "hash": "1a5da974",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080
+    ]
+  },
+  "biover-matcher42-1": {
+    "hash": "73e8cb7e",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080
+    ]
+  },
+  "biover-matcher42": {
+    "hash": "93d7eedc",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1125
+    ]
+  },
+  "biover-matcher88-1": {
+    "hash": "4cba1450",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1079
+    ]
+  },
+  "biover-matcher88": {
+    "hash": "082a6b73",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1440,
+      1600
+    ]
+  },
+  "citizen-identity-solution1": {
+    "hash": "694b0deb",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1136
+    ]
+  },
+  "citizen-identity-solution2": {
+    "hash": "37fa4722",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1136
+    ]
+  },
+  "citizen-identity-solution3": {
+    "hash": "236eddb0",
+    "widths": [
+      128,
+      256,
+      384,
+      640,
+      828,
+      1080,
+      1136
+    ]
+  }
+}

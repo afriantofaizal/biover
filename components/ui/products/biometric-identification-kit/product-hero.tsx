@@ -42,7 +42,7 @@ const HeroBiometricIdentification = (props: Props) => {
         <section className="relative overflow-hidden pt-48 md:pt-56">
             {/* Background Image */} 
             <FadeIn
-                duration={1.2} delay={0.15} amount={0.2}
+                duration={1.2} delay={0.15}
                 className="
                 absolute
                 right-0
@@ -54,10 +54,10 @@ const HeroBiometricIdentification = (props: Props) => {
                 "
             >
                 <Image
-                loading="eager"
                 src={image.src}
                 alt={image.alt}
-                priority
+                preload
+                sizes="60vw"
                 className="block h-auto w-full"
                 />
             </FadeIn>
@@ -67,37 +67,37 @@ const HeroBiometricIdentification = (props: Props) => {
              * ===================================================== */}
             <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12">
 
-                <Stagger
-                stagger={0.18} delay={0.05} amount={0.3}
+                <Stagger enter
+                stagger={0.18} delay={0.05}
                 className="mb-16 flex w-full flex-col items-start text-left">
 
                     {/* EYEBROW */}
-                    <FadeUp controlled duration={0.7} distance={24} >
+                    <FadeUp duration={0.7} distance={24} >
                         <div className="mb-6 flex flex-col items-center gap-1.5">
-                            <span className="h-px w-52 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                            <span className="h-px w-52 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                                 <span
                                     className="
                                         text-lg
                                         font-medium
                                         uppercase
-                                        text-blue-500
+                                        text-brand-ink
                                     "
                                     >
                                     {eyebrow}
                                 </span>
-                            <span className="h-px w-52 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                            <span className="h-px w-52 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                         </div>
                     </FadeUp>
 
                     {/* HEADING */}
-                    <FadeUp controlled duration={0.85} distance={32} >
-                        <h2 className="font-semibold text-4xl lg:text-5xl leading-tight">
+                    <FadeUp duration={0.85} distance={32} >
+                        <h1 className="font-semibold text-4xl lg:text-5xl leading-tight">
                             {heading}
-                        </h2>
+                        </h1>
                     </FadeUp>
 
                     {/* DESCRIPTION */} 
-                    <FadeUp controlled duration={0.8} distance={28} >
+                    <FadeUp duration={0.8} distance={28} >
                         <p className="mt-5 max-w-2xl text-pretty text-muted-foreground font-medium lg:text-xl">
                             {description}
                         </p>
@@ -108,9 +108,9 @@ const HeroBiometricIdentification = (props: Props) => {
                 {/* ===================================================== 
                 * DIVIDER 
                 * ===================================================== */}
-                <FadeIn duration={0.9} delay={0.15} amount={0.2} >
+                <FadeIn duration={0.9} delay={0.15} >
                     <div className="mx-auto my-32 flex w-full items-center justify-center gap-4">
-                        <span className="h-px w-full bg-linear-to-r from-transparent via-blue-500 to-transparent" />
+                        <span className="h-px w-full bg-linear-to-r from-transparent via-brand to-transparent" />
                     </div>
                 </FadeIn>
                 

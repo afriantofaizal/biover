@@ -1,11 +1,18 @@
+import type { Metadata } from "next"
 import { LicenseVerification } from "@/components/ui/global/license-verification"
-import { Navbar } from "@/components/ui/global/navbar"
+
+export const metadata: Metadata = {
+  title: "Product Verification",
+  description:
+    "Check the license key of a Biover product you own.",
+}
 
 export default function Page() {
   return (
     <div>
-      <Navbar />
-      <LicenseVerification />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <LicenseVerification />
+      </main>
     </div>
   )
 }

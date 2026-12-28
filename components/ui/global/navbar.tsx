@@ -1,11 +1,11 @@
 'use client'
 
 import * as React from 'react'
-import { useTheme } from 'next-themes'
+import dynamic from 'next/dynamic'
 import Image, { StaticImageData } from 'next/image'
 import Link from 'next/link'
 import assets from '@/src/assets/assets'
-import { Button, buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -14,33 +14,30 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu'
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from '@/components/ui/drawer'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
 import { IconMenu2 } from '@tabler/icons-react';
+import { usePathname } from 'next/navigation'
+import { Logo } from '@/components/ui/global/logo'
 import { cn } from '@/src/lib/utils'
 
+// Most visits never open this, so its code loads on first use.
+const loadMobileMenu = () => import('@/components/ui/global/mobile-menu')
+const MobileMenu = dynamic(
+  () => loadMobileMenu().then((mod) => mod.MobileMenu),
+  { ssr: false }
+)
 
-interface MenuItem {
+// Pages whose background stays dark in every theme.
+const DARK_PAGES = ['/license-verification']
+
+
+export interface MenuItem {
   title: string
   url: string
   description?: string
   icon?: React.ReactNode
   items?: MenuItem[]
 }
-interface NavButton {
+export interface NavButton {
   text: string
   url: string
   icon?: React.ReactNode
@@ -58,26 +55,12 @@ interface Buttons {
 }
 interface NavbarProps {
   className?: string
-  logo?: {
-    url: string
-    light: StaticImageData
-    dark: StaticImageData
-    alt: string
-    className?: string
-  }
   menu?: MenuItem[]
   buttons?: Buttons
   gettingStarted?: GettingStarted
 }
 
 const Navbar = ({
-  logo = {
-    url: '/',
-    light: assets.logo_light,
-    dark: assets.logo_dark,
-    alt: 'logo',
-  },
-
   menu = [
     {
       title: 'Home',
@@ -167,33 +150,20 @@ const Navbar = ({
 }: NavbarProps) => {
 
 
-  /* ===========================================
-   * Theme
-   * =========================================== */
-
-  const { resolvedTheme } = useTheme()
-
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-
-  const logoSrc =
-    mounted && resolvedTheme === 'dark'
-      ? logo.dark
-      : logo.light
+  const pathname = usePathname().replace(/\/$/, '')
+  const [menuRequested, setMenuRequested] = React.useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
 
       return (
-        <section
+        <header
             className={cn(
             'fixed top-0 inset-x-0 z-50',
             'mx-4 w-auto max-w-5xl',
             'my-4 md:mx-auto',
             'border border-border',
-            'bg-transparent p-3',
+            'bg-background/80 p-3',
             'backdrop-blur-xl rounded-xl',
+            DARK_PAGES.includes(pathname) && 'dark scheme-dark text-foreground',
             className
         )}
         >
@@ -206,19 +176,11 @@ const Navbar = ({
                     {/* Logo */}
 
                     <Link
-                        href={logo.url}
+                        href="/"
                         className="flex items-center gap-2"
                     >
 
-                        <Image
-                        loading="eager"
-                        src={logoSrc}
-                        className={cn(
-                            'h-auto max-h-8 w-auto',
-                            logo.className
-                        )}
-                        alt={logo.alt}
-                        />
+                        <Logo />
 
                     </Link>
 
@@ -264,96 +226,48 @@ const Navbar = ({
                 {/* Logo */}
 
                 <Link
-                    href={logo.url}
+                    href="/"
                     className="flex items-center gap-2"
                 >
 
-                    <Image
-                    loading="eager"
-                    src={logoSrc}
-                    className={cn(
-                        'h-auto max-h-8 w-auto',
-                        logo.className
-                    )}
-                    alt={logo.alt}
-                    />
+                    <Logo />
 
                 </Link>
 
 
                 {/* Mobile Menu */}
 
-                <Drawer showSwipeHandle>
+                <button
+                  type="button"
+                  aria-label="Open menu"
+                  aria-haspopup="dialog"
+                  aria-expanded={menuOpen}
+                  onPointerEnter={loadMobileMenu}
+                  onFocus={loadMobileMenu}
+                  onClick={() => {
+                    setMenuRequested(true)
+                    setMenuOpen(true)
+                  }}
+                  className={cn(
+                    buttonVariants({ variant: 'outline', size: 'icon' })
+                  )}
+                >
+                  <IconMenu2 stroke={2} />
+                </button>
 
-                  <DrawerTrigger
-                    render={
-                      <button
-                        className={cn(
-                          buttonVariants({
-                            variant: 'outline',
-                            size: 'icon',
-                          })
-                        )}
-                      />
-                    }
-                  >
-                    <IconMenu2 stroke={2} />
-                  </DrawerTrigger>
-
-                  <DrawerContent className="bg-transparent backdrop-blur-2xl">
-
-                    <DrawerHeader className='p-6'>
-                      <DrawerTitle>
-                        <Link
-                          href={logo.url}
-                          className="flex items-center gap-2"
-                        >
-                          <Image
-                            loading="eager"
-                            src={logoSrc}
-                            className={cn(
-                              'h-auto max-h-8 w-auto',
-                              logo.className
-                            )}
-                            alt={logo.alt}
-                          />
-                        </Link>
-                      </DrawerTitle>
-                    </DrawerHeader>
-
-                    <div className="flex-1 scroll-fade overflow-y-auto p-6">
-
-                      <Accordion className="flex w-full flex-col gap-4">
-                        {menu.map((item) => (
-                          renderMobileMenuItem(item)
-                        ))}
-                      </Accordion>
-
-                    </div>
-
-                    <DrawerFooter>
-                      {buttons?.secondary && (
-                        <Link
-                          href={buttons.secondary.url}
-                          className={cn(
-                            buttonVariants({ size: 'lg' }),
-                            'mt-6 w-full'
-                          )}
-                        >
-                          {buttons.secondary.text}
-                        </Link>
-                      )}
-                      <DrawerClose render={<Button variant="outline">Close</Button>} />
-                    </DrawerFooter>
-
-                  </DrawerContent>
-
-                </Drawer>
+                {menuRequested && (
+                  <MobileMenu
+                    open={menuOpen}
+                    onOpenChange={setMenuOpen}
+                    menu={menu}
+                    action={buttons?.secondary}
+                  />
+                )}
 
                 </div>
 
             </div>
-        </section>
+        </header>
       )
     }
 
@@ -366,7 +280,7 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
   if (item.items) {
     return (
       <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger className="hover:text-blue-500">
+        <NavigationMenuTrigger className="hover:text-brand-ink">
           {item.title}
         </NavigationMenuTrigger>
 
@@ -379,14 +293,15 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
                 {item.items.map((subItem) => (
                     <NavigationMenuLink
                       key={subItem.title}
-                      href={subItem.url}
+                      closeOnClick
+                      render={<Link href={subItem.url} />}
                       className="
                           w-full
                           rounded-lg
                           p-4
                           transition-colors
-                          hover:bg-blue-500/10
-                          hover:ring ring-blue-500/50
+                          hover:bg-brand/10
+                          hover:ring ring-brand/50
                       "
                       >
                       <SubMenuLink item={subItem} />
@@ -401,7 +316,7 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
 
                 <div className="overflow-hidden rounded-md">
                     <Image
-                      loading="eager"
+                      sizes="310px"
                       src={gettingStarted.image}
                       alt={gettingStarted.imageAlt}
                       className="h-auto w-full object-cover"
@@ -409,9 +324,9 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
                 </div>
 
                 <div className="mt-4">
-                    <h3 className="text-lg font-semibold">
+                    <p className="font-heading text-lg font-semibold">
                         {gettingStarted.title}
-                    </h3>
+                    </p>
 
                     <p className="mt-2 text-sm font-medium leading-tight text-muted-foreground">
                         {gettingStarted.description}
@@ -437,7 +352,7 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
   return (
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
-        href={item.url}
+        render={<Link href={item.url} />}
         className="
           group inline-flex w-max
           items-center justify-center
@@ -445,7 +360,7 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
           text-base font-medium
           transition-colors
           hover:bg-transparent
-          hover:text-blue-500
+          hover:text-brand-ink
         "
       >
         {item.title}
@@ -457,9 +372,9 @@ const renderMenuItem = (item: MenuItem, gettingStarted: GettingStarted) => {
 const SubMenuLink = ({ item }: { item: MenuItem }) => {
   return (
     <div className="flex flex-col justify-start gap-1">
-      <h5 className="text-sm font-semibold leading-tight">
+      <p className="font-heading text-sm font-semibold leading-tight">
         {item.title}
-      </h5>
+      </p>
 
       {item.description && (
         <p className="text-sm font-medium leading-tight text-muted-foreground">
@@ -469,63 +384,5 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
     </div>
   )
 }
-
-/* ===========================================
- * Mobile Menu Item
- * =========================================== */
-
-const renderMobileMenuItem = (item: MenuItem) => {
-  if (item.items) {
-    return (
-      <AccordionItem
-        key={item.title}
-        value={item.title}
-        className="border-b-0"
-      >
-        <AccordionTrigger
-          className="
-            py-0
-            font-sans
-            font-semibold
-            hover:no-underline
-            hover:text-blue-500
-          "
-        >
-          {item.title}
-        </AccordionTrigger>
-
-        <AccordionContent className="mt-2 pb-0">
-          <div className="flex flex-col">
-            {item.items.map((subItem) => (
-              <Link
-                key={subItem.title}
-                href={subItem.url}
-                className="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-blue-500/10 hover:border border-blue-500/50 no-underline!"
-              >
-                {subItem.title}
-              </Link>
-            ))}
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    )
-  }
-
-  return (
-    <Link
-      key={item.title}
-      href={item.url}
-      className="
-        text-md
-        font-semibold
-        transition-colors
-        hover:text-blue-500
-      "
-    >
-      {item.title}
-    </Link>
-  )
-}
-
 
 export { Navbar }

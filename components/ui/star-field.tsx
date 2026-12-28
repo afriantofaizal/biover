@@ -49,11 +49,10 @@ export function StarfieldBackground({
     canvas.width = width
     canvas.height = height
 
-    let animationId: number
+    let animationId = 0
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     let tick = 0
 
-    const _centerX = width / 2
-    const _centerY = height / 2
     const maxDepth = 1500
 
     // Create stars
@@ -74,6 +73,8 @@ export function StarfieldBackground({
       height = rect.height
       canvas.width = width
       canvas.height = height
+      // Resizing clears the canvas; a still sky has no next frame to redraw it.
+      if (still) animate()
     }
 
     const ro = new ResizeObserver(handleResize)
@@ -142,7 +143,7 @@ export function StarfieldBackground({
       }
 
       ctx.globalAlpha = 1
-      animationId = requestAnimationFrame(animate)
+      if (!still) animationId = requestAnimationFrame(animate)
     }
 
     // Initial clear

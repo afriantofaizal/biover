@@ -40,20 +40,20 @@ const TermsOfUse = (props: Props) => {
 
                         {/* EYEBROW */}
                         <div className="mb-6 flex flex-col items-center gap-1.5">
-                            <span className="h-px w-36 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                            <span className="h-px w-36 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
 
                             <span
                                 className="
                                     text-lg
                                     font-medium
                                     uppercase
-                                    text-blue-500
+                                    text-brand-ink
                                 "
                             >
                                 {eyebrow}
                             </span>
 
-                            <span className="h-px w-36 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                            <span className="h-px w-36 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                         </div>
 
                         {/* HEADING */}
@@ -100,9 +100,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             1. Use of the Website
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Biover provides this website for general informational
@@ -156,9 +156,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             2. Business and Product Information
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             The information presented on this website is provided
@@ -194,9 +194,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             3. Intellectual Property
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Unless otherwise stated, the content and materials
@@ -239,9 +239,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             4. Trademarks
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Biover and other names, logos, product names, service
@@ -265,9 +265,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             5. Contact Form and Communications
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             The website may provide a contact form that allows you
@@ -303,9 +303,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             6. Biometric Technologies and Solutions
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Biover develops and provides biometric technologies and
@@ -343,9 +343,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             7. Third-Party Links and Services
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             The website may contain links to websites, platforms,
@@ -374,9 +374,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             8. Disclaimer of Warranties
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             To the maximum extent permitted by applicable law, the
@@ -423,9 +423,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             9. Limitation of Liability
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             To the maximum extent permitted by applicable law,
@@ -458,9 +458,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             10. Indemnification
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             To the extent permitted by applicable law, you agree to
@@ -495,9 +495,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             11. Website Availability and Changes
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Biover may modify, suspend, restrict, or discontinue any
@@ -524,9 +524,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             12. Privacy
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Your use of this website is also subject to our Privacy
@@ -548,9 +548,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             13. Governing Law
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             These Terms are governed by and construed in accordance
@@ -579,9 +579,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             14. Changes to These Terms
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Biover may update or modify these Terms from time to time
@@ -608,9 +608,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             15. Severability
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             If any provision of these Terms is determined to be
@@ -628,9 +628,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             16. Entire Agreement
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             These Terms, together with the Privacy Policy and any
@@ -654,9 +654,9 @@ const TermsOfUse = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             17. Contact Us
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             If you have questions about these Terms or the use of

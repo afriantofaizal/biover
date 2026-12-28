@@ -73,29 +73,29 @@ const SolutionSection = (props: Props) => {
         <div className="mx-auto w-full max-w-7xl px-6  md:px-8 lg:px-12">
           
             <Stagger
-              stagger={0.18} delay={0.05} amount={0.3}
+              stagger={0.18} delay={0.05}
               className="mx-auto max-w-3xl text-center"
             >
               {/* EYEBROW */}
-              <FadeUp controlled duration={0.7} distance={24} >
+              <FadeUp duration={0.7} distance={24} >
                 <div className="mb-6 flex flex-col items-center justify-center gap-1.5">
-                    <span className="h-px w-40 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                    <span className="h-px w-40 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                         <span
                             className="
                                 text-lg
                                 font-medium
                                 uppercase
-                                text-blue-500
+                                text-brand-ink
                             "
                             >
                             {eyebrow}
                         </span>
-                    <span className="h-px w-40 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                    <span className="h-px w-40 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                 </div>
               </FadeUp>
 
               {/* TITLE */}
-              <FadeUp controlled duration={0.8} distance={28} >
+              <FadeUp duration={0.8} distance={28} >
                 <h2
                     className="
                     font-heading
@@ -153,7 +153,7 @@ function SolutionRow({
          * ================================================= */}
 
           <FadeIn 
-          duration={0.9} amount={0.25}
+          duration={0.9}
           className={`
             relative
             z-10
@@ -169,10 +169,10 @@ function SolutionRow({
               bg-muted'>
 
                 <Image
-                    loading="eager"
                     src={item.image}
                     alt={item.imageAlt}
                     fill
+                    sizes="(max-width: 1023px) 100vw, 600px"
                     className="object-cover"
                 />
             </div>
@@ -182,7 +182,7 @@ function SolutionRow({
          * CONTENT
          * ================================================= */}
         <Stagger
-          stagger={0.14} delay={0.08} amount={0.25}
+          stagger={0.14} delay={0.08}
           className={`
             relative
             z-10
@@ -194,7 +194,7 @@ function SolutionRow({
            * NUMBER
            * ================================================= */}
 
-          <FadeUp controlled duration={0.75} distance={28} >
+          <FadeUp duration={0.75} distance={28} >
             <span
               aria-hidden="true"
               className={`
@@ -204,7 +204,7 @@ function SolutionRow({
                 text-8xl
                 font-bold
                 leading-none
-                bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent
+                text-gradient-brand
                 lg:-top-28
                 lg:text-9xl
                 ${
@@ -225,7 +225,7 @@ function SolutionRow({
           <div className="relative pt-8 lg:pt-12">
 
             {/* Tags */}
-            <FadeUp controlled duration={0.65} distance={20} >
+            <FadeUp duration={0.65} distance={20} >
               <div className="mb-5 flex flex-wrap gap-2">
                 {item.tags.map((tag) => (
                   <span
@@ -248,7 +248,7 @@ function SolutionRow({
             </FadeUp>
 
             {/* Heading */}
-            <FadeUp controlled duration={0.75} distance={24} >
+            <FadeUp duration={0.75} distance={24} >
               <h3
                 className="
                   max-w-xl
@@ -265,7 +265,7 @@ function SolutionRow({
             </FadeUp>
 
             {/* Description */}
-            <FadeUp controlled duration={0.8} distance={24} >
+            <FadeUp duration={0.8} distance={24} >
               <p
                 className="
                   mt-5

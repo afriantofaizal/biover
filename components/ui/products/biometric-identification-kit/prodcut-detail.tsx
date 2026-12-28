@@ -86,25 +86,25 @@ const ProductBiometricIdentification = (props: Props) => {
             {/* =================================================
             * PRODUCT OVERVIEW
             * ================================================= */}
-            <Stagger className="w-full" stagger={0.16} delay={0.05} amount={0.25} >
+            <Stagger className="w-full" stagger={0.16} delay={0.05} >
 
                 {/* EYEBROW */} 
-                <FadeUp controlled duration={0.7} distance={24} >
+                <FadeUp duration={0.7} distance={24} >
                     <div className="mb-6">
-                        <h4
+                        <h2
                             className="
                                 text-2xl
                                 font-semibold
-                                bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent
+                                text-gradient-brand
                             "
                             >
                             Product Overview
-                        </h4>
+                        </h2>
                     </div>
                 </FadeUp>
 
                 {/* OVERVIEW */}
-                <FadeUp controlled duration={0.8} distance={28} >
+                <FadeUp duration={0.8} distance={28} >
                     <p className="max-w-5xl text-base font-medium leading-tight md:text-lg text-balance">
                         {product.overview}
                     </p>
@@ -117,14 +117,12 @@ const ProductBiometricIdentification = (props: Props) => {
                 * PRODUCT IMAGE
                 * ===================================================== */}
                 <FadeIn
-                duration={1.1} delay={0.15} amount={0.25}
+                duration={1.1} delay={0.15}
                 className="flex w-full items-center justify-center lg:w-1/2">
                     <div className="relative w-full">
                         <Image
-                            loading="eager"
                             src={product.image.src}
                             alt={product.image.alt}
-                            priority
                             className="h-auto w-full object-contain"
                             sizes="(max-width: 1024px) 100vw, 50vw"
                         />
@@ -140,20 +138,20 @@ const ProductBiometricIdentification = (props: Props) => {
                     * KEY CAPABILITIES
                     * ================================================= */}
                     <Stagger
-                    stagger={0.12} delay={0.05} amount={0.2}
+                    stagger={0.12} delay={0.05}
                     className="mt-14">
 
                         {/* HEADER */}
-                        <FadeUp controlled duration={0.7} distance={24} >
-                            <div className="mb-5 flex items-center gap-3 text-blue-500">
+                        <FadeUp duration={0.7} distance={24} >
+                            <div className="mb-5 flex items-center gap-3 text-brand-ink">
                                 <IconBolt
                                 size={20}
                                 stroke={1.5}
                                 />
 
-                                <span className="font-medium uppercase tracking-wide">
+                                <h3 className="font-sans font-medium uppercase tracking-wide">
                                     Key Capabilities
-                                </span>
+                                </h3>
                             </div>
                         </FadeUp>
 
@@ -161,10 +159,10 @@ const ProductBiometricIdentification = (props: Props) => {
                         {/* CAPABILITY LIST */}
 
                         <Stagger
-                        stagger={0.1} delay={0.05} amount={0.2}
+                        stagger={0.1} delay={0.05}
                         className="flex flex-col gap-4">
                             {product.capabilities.map((capability, index) => (
-                                <FadeUp key={`${capability.title}-${index}`} controlled duration={0.65} distance={20} >
+                                <FadeUp key={`${capability.title}-${index}`} duration={0.65} distance={20} >
                                     <div
                                         className="
                                         flex
@@ -173,11 +171,11 @@ const ProductBiometricIdentification = (props: Props) => {
                                         gap-3
                                         rounded-lg
                                         border
-                                        border-blue-500/40
+                                        border-brand/40
                                         px-4
                                         py-3
                                         transition-colors
-                                        hover:border-blue-500/60
+                                        hover:border-brand/60
                                         "
                                     >
 
@@ -195,33 +193,33 @@ const ProductBiometricIdentification = (props: Props) => {
                     * USE CASES
                     * ================================================= */}
                     <Stagger
-                    stagger={0.12} delay={0.05} amount={0.2}
+                    stagger={0.12} delay={0.05}
                     className="mt-14">
 
                         {/* HEADER */}
-                        <FadeUp controlled duration={0.7} distance={24} >
-                            <div className="mb-5 flex items-center gap-3 text-blue-500">
+                        <FadeUp duration={0.7} distance={24} >
+                            <div className="mb-5 flex items-center gap-3 text-brand-ink">
                                 <IconClipboardText
                                 size={20}
                                 stroke={1.5}
                                 />
 
-                                <span className="font-medium uppercase tracking-wide">
+                                <h3 className="font-sans font-medium uppercase tracking-wide">
                                     Use Cases
-                                </span>
+                                </h3>
                             </div>
                         </FadeUp>
 
                         {/* USE CASE LIST */}
                         <Stagger
-                        stagger={0.1} delay={0.05} amount={0.2}
+                        stagger={0.1} delay={0.05}
                         className="flex flex-wrap gap-4 space-y-4">
                             {product.useCases.map((useCase, index) => (
-                                <FadeUp key={`${useCase.title}-${index}`} controlled duration={0.65} distance={16} >
+                                <FadeUp key={`${useCase.title}-${index}`} duration={0.65} distance={16} >
                                     <span
                                         className="
                                         rounded-lg
-                                        bg-primary-foreground
+                                        bg-surface
                                         border
                                         border-border
                                         px-3.5
@@ -229,7 +227,7 @@ const ProductBiometricIdentification = (props: Props) => {
                                         text-sm
                                         font-medium
                                         transition-colors
-                                        hover:border-blue-500/60
+                                        hover:border-brand/60
                                         "
                                     >
                                         {useCase.title}

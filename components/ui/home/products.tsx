@@ -163,58 +163,18 @@ const defaultProducts: Product[] = [
 ]
 
 /* =========================================================
- * IMAGE OVERLAY
+ * IMAGE SIZES
+ *
+ * object-cover crops, so tall cards need images wider than the card itself.
  * ========================================================= */
 
-function ProductOverlay() {
-  return (
-    <>
-      {/* Base dark overlay */}
-      <div
-        className="
-          absolute
-          inset-0
-          bg-background/20
-        "
-      />
-
-      {/* Bottom gradient */}
-      <div
-        className="
-          absolute
-          inset-0
-          bg-linear-to-t
-          from-background
-          via-background/45
-          to-background/5
-        "
-      />
-
-      {/* Subtle left gradient */}
-      <div
-        className="
-          absolute
-          inset-0
-          bg-linear-to-r
-          from-background/25
-          via-transparent
-          to-transparent
-        "
-      />
-
-      {/* Hover blue tint */}
-      <div
-        className="
-          absolute
-          inset-0
-          bg-blue-600/0
-          transition-colors
-          duration-500
-          group-hover:bg-blue-600/5
-        "
-      />
-    </>
-  )
+const CARD_SIZES: Record<Product['layout'], string> = {
+  featured: '(max-width: 1023px) max(100vw, 520px), 600px',
+  wide: '(max-width: 1023px) 100vw, 600px',
+  small:
+    '(max-width: 639px) max(100vw, 380px), (max-width: 1023px) 50vw, 380px',
+  medium: '(max-width: 767px) 100vw, 420px',
+  tall: '600px',
 }
 
 /* =========================================================
@@ -238,7 +198,7 @@ function ProductCard({
         'bg-card',
         'border border-border/40',
         'transition-all duration-500 ease-out',
-        'hover:border-blue-500',
+        'hover:border-brand',
       )}
     >
       {/* =====================================================
@@ -246,16 +206,10 @@ function ProductCard({
        * ===================================================== */}
 
       <Image
-        loading="eager"
         src={product.image}
         alt={product.title}
         fill
-        priority={featured}
-        sizes="
-          (max-width: 768px) 100vw,
-          (max-width: 1280px) 50vw,
-          700px
-        "
+        sizes={CARD_SIZES[product.layout]}
         className="
           object-cover
           transition-transform
@@ -281,20 +235,22 @@ function ProductCard({
         "
       />
 
-      {/* Bottom gradient */}
-      <div
-        className="
-          absolute
-          inset-0
-          bg-linear-to-t
-          from-background
-          from-0%
-          via-background/50
-          via-25%
-          to-transparent
-          to-50%
-        "
-      />
+      {/* Bottom gradient. Other cards back their caption directly, below. */}
+      {featured && (
+        <div
+          className="
+            absolute
+            inset-0
+            bg-linear-to-t
+            from-background
+            from-0%
+            via-background/50
+            via-25%
+            to-transparent
+            to-50%
+          "
+        />
+      )}
 
       {/* Left subtle gradient */}
       <div
@@ -315,7 +271,7 @@ function ProductCard({
           inset-0
           transition-colors
           duration-500
-          group-hover:bg-blue-600/5
+          group-hover:bg-brand/5
         "
       />
 
@@ -335,7 +291,9 @@ function ProductCard({
           className={cn(
             featured
               ? 'max-w-[90%]'
-              : 'max-w-xl',
+              : // Near-solid behind the text, fading into the photo above it, so
+                // captions stay readable on any image and at any length.
+                'relative isolate -mx-5 -mb-5 px-5 pt-12 pb-5 before:absolute before:inset-0 before:-z-10 before:bg-background/95 before:mask-t-from-[calc(100%-3rem)] md:-mx-6 md:-mb-6 md:px-6 md:pb-6',
           )}
         >
           {/* =================================================
@@ -354,7 +312,7 @@ function ProductCard({
               transition-colors
               duration-300
 
-              group-hover:text-blue-500
+              group-hover:text-brand-ink
 
               md:text-xl
             "
@@ -398,10 +356,9 @@ function ProductCard({
           top-5
           z-20
 
-          bg-blue-500/10 
-          dark:bg-blue-950/50
+          bg-background/80
           border
-          border-blue-500/20
+          border-brand/20
           rounded-md
 
           flex
@@ -426,7 +383,7 @@ function ProductCard({
         <IconArrowUpRight
           stroke={2}
           className="
-            text-blue-500
+            text-brand-ink
             transition-transform
             duration-500
             group-hover:-translate-y-1
@@ -498,29 +455,29 @@ export function ProductSection({
           {/* Heading */}
           <Stagger
             className="mb-16 flex w-full flex-col items-start text-left"
-            stagger={0.18} delay={0.05} amount={0.3}
+            stagger={0.18} delay={0.05}
           >
             {/* EYEBROW */}
-            <FadeUp controlled duration={0.7} distance={24} >
+            <FadeUp duration={0.7} distance={24} >
               <div className="mb-6 flex flex-col items-center gap-1.5">
-                  <span className="h-px w-24 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                  <span className="h-px w-24 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                       <span
                           className="
                               text-lg
                               items-center
                               font-medium
                               uppercase
-                              text-blue-500
+                              text-brand-ink
                           "
                           >
                           {eyebrow}
                       </span>
-                  <span className="h-px w-24 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                  <span className="h-px w-24 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
               </div>
             </FadeUp>
 
             {/* TITLE */}
-            <FadeUp controlled duration={0.8} distance={28} >
+            <FadeUp duration={0.8} distance={28} >
               <h2
                 className="
                   text-left
@@ -536,7 +493,7 @@ export function ProductSection({
             </FadeUp>
 
             {/* DESCRIPTION */}
-            <FadeUp controlled duration={0.8} distance={28} >
+            <FadeUp duration={0.8} distance={28} >
               <p
                 className="
                   text-left
@@ -558,7 +515,7 @@ export function ProductSection({
          * =================================================== */}
 
         <Stagger
-          stagger={0.15} delay={0.05} amount={0.2}
+          stagger={0.15} delay={0.05}
           className="
             grid
             grid-cols-1
@@ -579,8 +536,7 @@ export function ProductSection({
            * ================================================= */}
 
           {featured && (
-            <FadeUp
-              controlled duration={0.9} distance={40}
+            <FadeUp duration={0.9} distance={40}
 
               className="
                 min-h-130
@@ -624,8 +580,7 @@ export function ProductSection({
              * ----------------------------------------------- */}
 
             {wide && (
-              <FadeUp 
-                controlled duration={0.8} distance={40}
+              <FadeUp duration={0.8} distance={40}
                 className="h-63 shrink-0"
               >
                 <ProductCard product={wide} />
@@ -637,17 +592,18 @@ export function ProductSection({
              * ----------------------------------------------- */}
 
             <Stagger
-              stagger={0.15} delay={0.05} amount={0.2}
+              stagger={0.15} delay={0.05}
               className="
                 grid
                 min-h-0
                 flex-1
-                grid-cols-2
+                grid-cols-1
                 gap-3.5
+                sm:grid-cols-2
               "
             >
               {small.map((product) => (
-                <FadeUp key={product.title} controlled duration={0.75} distance={32} >
+                <FadeUp key={product.title} duration={0.75} distance={32} className="min-h-62.5 sm:min-h-0">
                   <ProductCard
                     key={product.title}
                     product={product}
@@ -669,8 +625,7 @@ export function ProductSection({
            * ----------------------------------------------- */}
 
           {tall[0] && (
-            <FadeUp
-              controlled duration={0.85} distance={40}
+            <FadeUp duration={0.85} distance={40}
               className="
                 min-h-130
 
@@ -690,7 +645,7 @@ export function ProductSection({
            * ----------------------------------------------- */}
 
             <Stagger
-              stagger={0.15} delay={0.05} amount={0.2} 
+              stagger={0.15} delay={0.05} 
               className="
                 flex
                 min-h-130
@@ -705,8 +660,7 @@ export function ProductSection({
             >
               {medium.map((product) => (
                 
-                  <FadeUp
-                    controlled duration={0.8} distance={36}
+                  <FadeUp duration={0.8} distance={36}
                     key={product.title}
                     className="
                       min-h-62.5

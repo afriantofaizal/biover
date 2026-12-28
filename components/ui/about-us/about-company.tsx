@@ -54,44 +54,43 @@ const AboutCompany = (props: Props) => {
 
                     {/* === * IMAGE * === */}
                     <FadeIn
-                          duration={1.2} delay={0.2} amount={0.25}
+                          duration={1.2} delay={0.2}
                           className='basis-1/3'
                     >
                         <Image
-                            loading="eager"
                             src={image.src}
                             alt={image.alt}
-                            priority
+                            sizes="(max-width: 1023px) 100vw, 400px"
                         />
                     </FadeIn>
 
                     {/* === * HEADER * === */}
                     <Stagger
-                        stagger={0.16} delay={0.05} amount={0.25}
+                        stagger={0.16} delay={0.05}
                        className="basis-2/3 flex w-full flex-col items-start text-left"
                     >
 
                         {/* EYEBROW */}
-                        <FadeUp controlled duration={0.7} distance={24} >
+                        <FadeUp duration={0.7} distance={24} >
                             <div className="mb-6 flex flex-col items-center gap-1.5">
-                                <span className="h-px w-32 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                                <span className="h-px w-32 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                                     <span
                                         className="
                                             text-lg
                                             font-medium
                                             uppercase
-                                            text-blue-500
+                                            text-brand-ink
                                         "
                                         >
                                         {eyebrow}
                                     </span>
-                                <span className="h-px w-32 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                                <span className="h-px w-32 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                             </div>
                         </FadeUp>
 
                         {/* HEADING */}
-                        <FadeUp controlled duration={0.85} distance={32} >
-                            <h3
+                        <FadeUp duration={0.85} distance={32} >
+                            <h2
                                 className="
                                 text-3xl
                                 font-medium
@@ -100,11 +99,11 @@ const AboutCompany = (props: Props) => {
                                 "
                             >
                                 {heading}
-                            </h3>
+                            </h2>
                         </FadeUp>
 
                         {/* DESCRIPTION */}
-                        <FadeUp controlled duration={0.8} distance={28} >
+                        <FadeUp duration={0.8} distance={28} >
                             <p
                             className="
                                 mt-5
@@ -121,12 +120,12 @@ const AboutCompany = (props: Props) => {
 
                         {/* === * CAPABILITIES * === */}
                         <Stagger
-                            stagger={0.14} delay={0.05} amount={0.2}
+                            stagger={0.14} delay={0.05}
                             className="mt-8 space-y-4">
                                 {capability.map((item) => (
-                                    <FadeUp key={item} controlled duration={0.65} distance={20} >
+                                    <FadeUp key={item} duration={0.65} distance={20} >
                                         <li className="flex items-center gap-4 font-medium leading-5">
-                                            <IconCircleCheck stroke={1} className='text-blue-500'/>
+                                            <IconCircleCheck stroke={1} className='text-brand-ink'/>
 
                                             <p>{item}</p>
                                         </li>

@@ -37,30 +37,30 @@ const HeroSolutions = (props: Props) => {
             <div className="mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12">
 
                 {/* === * HEADER * === */}
-                <Stagger
-                    stagger={0.18} delay={0.05} amount={0.3}
+                <Stagger enter
+                    stagger={0.18} delay={0.05}
                     className="mb-16 flex w-full flex-col items-start text-left"
                 >
                     {/* EYEBROW */}
-                    <FadeUp controlled duration={0.7} distance={24} >
+                    <FadeUp duration={0.7} distance={24} >
                         <div className="mb-6 flex flex-col items-center gap-1.5">
-                            <span className="h-px w-32 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                            <span className="h-px w-32 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                                 <span
                                     className="
                                         text-lg
                                         font-medium
                                         uppercase
-                                        text-blue-500
+                                        text-brand-ink
                                     "
                                     >
                                     {eyebrow}
                                 </span>
-                            <span className="h-px w-32 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                            <span className="h-px w-32 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                         </div>
                     </FadeUp>
 
                     {/* TITLE */}
-                    <FadeUp controlled duration={0.8} distance={28} >
+                    <FadeUp duration={0.8} distance={28} >
                         <h1 className="max-w-2xl text-4xl font-semibold lg:text-6xl leading-tight text-pretty">
                             {highlight
                             ? heading.split(highlight).map((part, index, parts) => (
@@ -68,7 +68,7 @@ const HeroSolutions = (props: Props) => {
                                 {part}
 
                                 {index < parts.length - 1 && (
-                                    <span className="bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                                    <span className="text-gradient-brand">
                                     {highlight}
                                     </span>
                                 )}
@@ -79,7 +79,7 @@ const HeroSolutions = (props: Props) => {
                     </FadeUp>
 
                     {/* DESCRIPTION */}
-                    <FadeUp controlled duration={0.8} distance={28} >
+                    <FadeUp duration={0.8} distance={28} >
                         <p
                         className="
                             mt-5

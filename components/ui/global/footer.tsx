@@ -2,8 +2,8 @@
 
 import * as React from 'react'
 import { useTheme } from "next-themes";
-import Image, { StaticImageData } from 'next/image'
-import assets from '@/src/assets/assets'
+import Link from 'next/link'
+import { Logo } from '@/components/ui/global/logo'
 import { cn } from "@/src/lib/utils";
 import { ThemeToggleButton, useThemeTransition, }from '@/components/ui/theme-toggle';
 
@@ -15,16 +15,7 @@ interface FooterSection {
   title: string;
   links: FooterLink[];
 }
-interface FooterLogo {
-  url: string;
-  light: StaticImageData;
-  dark: StaticImageData;
-  alt: string;
-  title: string;
-  className?: string;
-}
 interface FooterProps {
-  logo?: FooterLogo
   description?: string
   copyright?: string
   sections?: FooterSection[]
@@ -32,14 +23,6 @@ interface FooterProps {
 }
 
 const Footer = ({
-  logo = {
-    url: '/',
-    light: assets.logo_light,
-    dark: assets.logo_dark,
-    alt: 'Logo',
-    title: 'Logo',
-  },
-
     description = 'We are an independent provider of trusted biometric solutions for governments and enterprises.',
 
     sections = [
@@ -74,43 +57,33 @@ const Footer = ({
 }: FooterProps) => {
     const { resolvedTheme } = useTheme();
     const [mounted, setMounted] = React.useState(false);
-    const { theme, setTheme } = useTheme()
+    const { setTheme } = useTheme()
     const { startTransition } = useThemeTransition()
 
     React.useEffect(() => {
     setMounted(true);
     }, []);
 
-    const logoSrc =
-    mounted && resolvedTheme === "dark"
-        ? logo.dark
-        : logo.light;
-
     const MAX_SECTIONS = 2;
     const visibleSections = (sections ?? []).slice(0, MAX_SECTIONS);
 
     const toggleTheme = () => {
   startTransition(() => {
-    setTheme(theme === 'dark' ? 'light' : 'dark')
+    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
   })
 }
 
         return (
-        <section className={cn("pt-8 lg:pt-32 pb-8 border border-t-blue-500/20 bg-primary-foreground/50", className)}>
+        <footer className={cn("pt-8 lg:pt-32 pb-8 border border-t-brand/20 bg-surface/50", className)}>
             <div className='mx-auto px-6 md:px-24 lg:px-40'>
-                <footer>
+                <div>
                     <div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
                         <div className='max-w-sm mb-8 lg:mb-0'>
                             <div className='flex items-center lg:justify-start'>
                                 {/* Logo */}
-                                <a href={logo.url} className="flex items-center gap-2">
-                                    <Image
-                                    loading="eager"
-                                    src={logoSrc}
-                                    className={cn("h-auto max-h-12 w-auto", logo.className)}
-                                    alt={logo.alt}
-                                    />
-                                </a>
+                                <Link href="/" className="flex items-center gap-2">
+                                    <Logo className="max-h-12" sizes="184px" />
+                                </Link>
                             </div>
                             <p className="mt-8 font-medium">
                                 {description}
@@ -119,16 +92,16 @@ const Footer = ({
                         <div className='grid grid-cols-2 gap-8'>
                             {visibleSections.map((section, sectionIdx) => (
                                 <div key={sectionIdx}>
-                                    <h3 className="mb-4 text-sm font-semibold tracking-tight">
+                                    <h2 className="mb-4 text-sm font-semibold tracking-tight">
                                         {section.title}
-                                    </h3>
+                                    </h2>
                                     <ul className="space-y-2 text-sm text-muted-foreground">
                                     {section.links.map((link, linkIdx) => (
                                         <li
                                         key={linkIdx}
-                                        className="font-medium hover:text-blue-500 transition-colors"
+                                        className="font-medium hover:text-brand-ink transition-colors"
                                         >
-                                        <a href={link.href}>{link.name}</a>
+                                        <Link href={link.href}>{link.name}</Link>
                                         </li>
                                     ))}
                                     </ul>
@@ -139,14 +112,15 @@ const Footer = ({
                     <div className="mt-8 flex justify-between gap-4 border-t border-border pt-8">
                         <p className='text-sm font-medium text-muted-foreground'>{copyright}</p>
                         <ThemeToggleButton
+                            theme={mounted && resolvedTheme === "light" ? "light" : "dark"}
                             onClick={toggleTheme}
                             variant="circle-blur"
                             start="bottom-right"
                         />
                     </div>  
-                </footer>
+                </div>
             </div>
-        </section>
+        </footer>
     );
 }
 

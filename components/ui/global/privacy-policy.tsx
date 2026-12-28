@@ -40,20 +40,20 @@ const PrivacyPolicy = (props: Props) => {
 
                         {/* EYEBROW */}
                         <div className="mb-6 flex flex-col items-center gap-1.5">
-                            <span className="h-px w-36 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                            <span className="h-px w-36 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
 
                             <span
                                 className="
                                     text-lg
                                     font-medium
                                     uppercase
-                                    text-blue-500
+                                    text-brand-ink
                                 "
                             >
                                 {eyebrow}
                             </span>
 
-                            <span className="h-px w-36 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                            <span className="h-px w-36 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                         </div>
 
                         {/* HEADING */}
@@ -99,9 +99,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             1. Information We Collect
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             We collect personal information that you voluntarily provide
@@ -127,9 +127,9 @@ const PrivacyPolicy = (props: Props) => {
                             adequately to your request.
                         </p>
 
-                        <h5 className="pt-6 text-xl font-semibold">
+                        <h3 className="pt-6 text-xl font-semibold">
                             Information Collected Automatically
-                        </h5>
+                        </h3>
 
                         <div className="space-y-4 text-lg font-medium leading-relaxed text-muted-foreground">
                             <p>
@@ -162,9 +162,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             2. How We Use Personal Information
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             We use the personal information submitted through our
@@ -203,9 +203,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             3. Contact Form Information
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             When you submit information through our contact form, the
@@ -234,9 +234,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             4. Biometric Information
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Biover provides biometric technologies and solutions for
@@ -273,9 +273,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             5. How We Share Personal Information
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             We do not sell your personal information.
@@ -316,9 +316,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             6. Cookies and Tracking Technologies
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Our website does not currently use analytics or advertising
@@ -344,9 +344,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             7. Data Retention
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             We retain personal information only for as long as reasonably
@@ -379,9 +379,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             8. Data Security
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             We take reasonable administrative, technical, and
@@ -405,9 +405,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             9. International Data Transfers
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Biover operates internationally, with a Head Quarters in
@@ -436,9 +436,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             10. Your Privacy Rights
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Depending on where you live and the laws that apply to you,
@@ -481,9 +481,9 @@ const PrivacyPolicy = (props: Props) => {
                             applicable to the individual and the relevant processing activity.
                         </p>
 
-                        <h5 className="pt-6 text-xl font-semibold">
+                        <h3 className="pt-6 text-xl font-semibold">
                             California Privacy Rights
-                        </h5>
+                        </h3>
 
                         <div className="space-y-4 text-lg font-medium leading-relaxed text-muted-foreground">
                             <p>
@@ -525,9 +525,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             11. Children's Privacy
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Our website is intended for business and professional
@@ -553,9 +553,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             12. Third-Party Websites
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             Our website may contain links to third-party websites,
@@ -582,9 +582,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             13. Changes to This Privacy Policy
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             We may update this Privacy Policy from time to time to
@@ -610,9 +610,9 @@ const PrivacyPolicy = (props: Props) => {
                  * ===================================================== */}
                 <FadeUp delay={0.05}>
                     <div className="space-y-4">
-                        <h4 className="text-2xl font-semibold bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                        <h2 className="text-2xl font-semibold text-gradient-brand">
                             14. Contact Us
-                        </h4>
+                        </h2>
 
                         <p className="text-lg font-medium leading-relaxed text-muted-foreground">
                             If you have questions about this Privacy Policy, our privacy

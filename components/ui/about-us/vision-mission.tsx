@@ -55,29 +55,29 @@ const VisionMission = (props: Props) => {
                 * SECTION HEADER
                 * ===================================================== */}
                 <Stagger
-                  stagger={0.18} delay={0.05} amount={0.3}
+                  stagger={0.18} delay={0.05}
                   className="mx-auto w-full text-center"
                 >
                     {/* EYEBROW */}
-                    <FadeUp controlled duration={0.7} distance={24} >
+                    <FadeUp duration={0.7} distance={24} >
                       <div className="mb-6 flex flex-col items-center gap-1.5">
-                          <span className="h-px w-40 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                          <span className="h-px w-40 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                               <span
                                   className="
                                       text-lg
                                       font-medium
                                       uppercase
-                                      text-blue-500
+                                      text-brand-ink
                                   "
                                   >
                                   {eyebrow}
                               </span>
-                          <span className="h-px w-40 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                          <span className="h-px w-40 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                       </div>
                     </FadeUp>
 
                     {/* TITLE */}
-                    <FadeUp controlled duration={0.7} distance={24} >
+                    <FadeUp duration={0.7} distance={24} >
                       <h2
                           className="
                           font-heading
@@ -92,7 +92,7 @@ const VisionMission = (props: Props) => {
                     </FadeUp>
 
                     {/* DESCRIPTION */}
-                    <FadeUp controlled duration={0.85} distance={28} >
+                    <FadeUp duration={0.85} distance={28} >
                       <p className="max-w-6xl mt-6 text-md font-medium text-muted-foreground lg:text-xl">
                           {description}
                       </p>
@@ -103,11 +103,11 @@ const VisionMission = (props: Props) => {
                 * CARDS
                 * ===================================================== */}
                 <Stagger
-                  stagger={0.2} delay={0.1} amount={0.25}
+                  stagger={0.2} delay={0.1}
                   className="mx-auto mt-16 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2"
                 >
                     {items.map((item) => (
-                      <FadeUp key={item.title} controlled duration={0.8} distance={36} className="h-full" >
+                      <FadeUp key={item.title} duration={0.8} distance={36} className="h-full" >
                         <Card
                             key={item.title}
                             item={item}
@@ -157,7 +157,7 @@ const Card = ({ item }: CardProps) => {
         overflow-hidden
         border
         rounded-2xl
-        bg-blue-500/10
+        bg-brand/10
         p-8
         transition-all
         duration-300
@@ -181,7 +181,7 @@ const Card = ({ item }: CardProps) => {
           background: `
             radial-gradient(
               180px circle at var(--mouse-x) var(--mouse-y),
-              rgba(59, 130, 246, 0.8),
+              color-mix(in oklab, var(--brand) 80%, transparent),
               transparent 100%
             )
           `,
@@ -216,12 +216,12 @@ const Card = ({ item }: CardProps) => {
             items-center
             justify-center
             rounded-lg
-            bg-blue-500/10
-            text-blue-500
+            bg-brand/10
+            text-brand-ink
             transition-all
             duration-300
-            group-hover:bg-linear-to-b group-hover:from-blue-500 group-hover:to-blue-600
-            group-hover:text-white
+            group-hover:bg-action
+            group-hover:text-action-foreground
           "
         >
           {item.icon}

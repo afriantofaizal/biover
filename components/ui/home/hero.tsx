@@ -84,15 +84,15 @@ const Hero = (props: Props) => {
         />
         <div className='relative z-10 flex flex-col min-h-screen items-center justify-center px-6 md:px-8 lg:px-14 xl:px-20'>
 
-          <Stagger className="flex w-full flex-col items-center" stagger={0.25} delay={0.25} amount={0.3} >
+          <Stagger enter className="flex w-full flex-col items-center" stagger={0.25} delay={0.25} >
             {/* === * BADGE * === */}
             {badge && (
-              <FadeUp controlled duration={0.8} distance={40}>
+              <FadeUp duration={0.8} distance={40}>
                 <div className='group mb-8'>
                   <Link href='/products/biometric-identification-kit'>
                     <Status
                         status="online"
-                        className='px-2 py-3 bg-accent/50 group-hover:border-blue-500/30'
+                        className='px-2 py-3 bg-accent/50 group-hover:border-brand/30'
                     >
                         <StatusIndicator />
                         <p className='text-sm'>
@@ -100,7 +100,7 @@ const Hero = (props: Props) => {
                         </p>
                         <span className='flex gap-1 text-sm text-muted-foreground items-center group-hover:text-foreground transition duration-300'>
                             • {badge.announcement}
-                            <IconArrowUpRight stroke={2} size={16} className='text-blue-500 group-hover:rotate-45 transition duration-300' />
+                            <IconArrowUpRight stroke={2} size={16} className='text-brand-ink group-hover:rotate-45 transition duration-300' />
                         </span>
                     </Status>
                   </Link>
@@ -109,7 +109,7 @@ const Hero = (props: Props) => {
             )}
 
             {/* === * HEADING + DESCRIPTION * === */}
-            <FadeUp controlled duration={0.9} distance={40}>
+            <FadeUp duration={0.9} distance={40}>
               <div className="mx-auto flex max-w-5xl flex-col gap-6 text-center">
                   <h1 className="mx-auto text-5xl font-semibold lg:text-7xl leading-tight text-pretty">
                       {highlight
@@ -118,7 +118,7 @@ const Hero = (props: Props) => {
                           {part}
 
                           {index < parts.length - 1 && (
-                              <span className="bg-linear-to-b from-blue-400 to-blue-600 bg-clip-text text-transparent">
+                              <span className="text-gradient-brand">
                               {highlight}
                               </span>
                           )}
@@ -134,7 +134,6 @@ const Hero = (props: Props) => {
 
             {/* === * BUTTONS * === */}
             <FadeUp
-              controlled
               duration={0.8}
               distance={40}
               className="w-full"

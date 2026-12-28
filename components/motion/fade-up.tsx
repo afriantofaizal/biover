@@ -1,18 +1,15 @@
 'use client'
 
-import type { ReactNode } from 'react'
-import { motion } from 'motion/react'
-import { fadeUp } from '@/src/lib/motion'
+import * as React from 'react'
+import { reveal } from '@/src/lib/reveal'
 
 interface FadeUpProps {
-  children: ReactNode
+  children: React.ReactNode
   className?: string
+  /** Seconds. Inside a Stagger, this adds to the group's own timing. */
   delay?: number
   duration?: number
-  once?: boolean
-  amount?: number
   distance?: number
-  controlled?: boolean
 }
 
 const FadeUp = ({
@@ -20,37 +17,26 @@ const FadeUp = ({
   className,
   delay = 0,
   duration = 0.8,
-  once = true,
-  amount = 0.2,
   distance = 36,
-  controlled = false,
 }: FadeUpProps) => {
+  const ref = React.useRef<HTMLDivElement>(null)
+
+  React.useEffect(() => (ref.current ? reveal(ref.current) : undefined), [])
+
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      variants={{
-        ...fadeUp,
-        hidden: {
-          ...fadeUp.hidden,
-          y: distance,
-        },
-      }}
-      {...(!controlled && {
-        initial: 'hidden',
-        whileInView: 'visible',
-        viewport: {
-          once,
-          amount,
-        },
-      })}
-      transition={{
-        duration,
-        delay,
-        ease: 'easeOut',
-      }}
+      data-delay={delay || undefined}
+      style={
+        {
+          '--reveal-duration': `${duration}s`,
+          '--reveal-distance': `${distance}px`,
+        } as React.CSSProperties
+      }
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 

@@ -61,34 +61,34 @@ const ValuesSection = (props: Props) => {
                 {/* === * HEADER * === */}
                 <Stagger 
                 className="mb-16 flex w-full flex-col items-center text-center"
-                stagger={0.18} delay={0.05} amount={0.3}>
+                stagger={0.18} delay={0.05}>
 
                     {/* EYEBROW */}
-                    <FadeUp controlled duration={0.7} distance={24} >
+                    <FadeUp duration={0.7} distance={24} >
                         <div className="mb-6 flex flex-col items-center gap-1.5">
-                            <span className="h-px w-32 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                            <span className="h-px w-32 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                                 <span
                                     className="
                                         text-lg
                                         font-medium
                                         uppercase
-                                        text-blue-500
+                                        text-brand-ink
                                     "
                                     >
                                     {eyebrow}
                                 </span>
-                            <span className="h-px w-32 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                            <span className="h-px w-32 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                         </div>
                     </FadeUp>
 
                     {/* TITLE */}
-                    <FadeUp controlled duration={0.8} distance={28} >
+                    <FadeUp duration={0.8} distance={28} >
                         <h2 className="max-w-2xl text-4xl font-semibold lg:text-6xl leading-tight text-pretty">
                             {title}
                         </h2>
                     </FadeUp>
 
-                    <FadeUp controlled duration={0.8} distance={28} >
+                    <FadeUp duration={0.8} distance={28} >
                         <p className="max-w-6xl mt-6 text-md font-medium text-muted-foreground lg:text-xl">
                             {description}
                         </p>
@@ -99,10 +99,10 @@ const ValuesSection = (props: Props) => {
                 {/* === * VALUE ITEMS * === */}
                 <Stagger 
                     className="mx-auto mt-24 grid grid-cols-1 items-stretch gap-16 md:grid-cols-3 md:gap-12"
-                    stagger={0.2} delay={0.1} amount={0.2}
+                    stagger={0.2} delay={0.1}
                 >
                     {items.map((item) => (
-                        <FadeUp key={item.title} controlled duration={0.8} distance={36} >
+                        <FadeUp key={item.title} duration={0.8} distance={36} >
                             <div className="
                                     flex
                                     h-full
@@ -110,7 +110,7 @@ const ValuesSection = (props: Props) => {
                                     items-center
                                     justify-center
                                     text-center">
-                                <div className="mb-4 text-blue-500">
+                                <div className="mb-4 text-brand-ink">
                                     {item.icon}
                                 </div>
                                 <h3 className="text-lg font-semibold">{item.title}</h3>

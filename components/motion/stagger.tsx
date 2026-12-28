@@ -1,16 +1,13 @@
-'use client'
-
 import type { ReactNode } from 'react'
-import { motion } from 'motion/react'
-import { staggerContainer } from '@/src/lib/motion'
 
 interface StaggerProps {
   children: ReactNode
   className?: string
+  /** Seconds before the first item, then between items. */
   delay?: number
   stagger?: number
-  once?: boolean
-  amount?: number
+  /** For page heroes: plays on first paint, in CSS, without hiding content. */
+  enter?: boolean
 }
 
 const Stagger = ({
@@ -18,31 +15,16 @@ const Stagger = ({
   className,
   delay = 0,
   stagger = 0.1,
-  once = true,
-  amount = 0.2,
-}: StaggerProps) => {
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        ...staggerContainer,
-        visible: {
-          transition: {
-            delayChildren: delay,
-            staggerChildren: stagger,
-          },
-        },
-      }}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{
-        once,
-        amount,
-      }}
-    >
-      {children}
-    </motion.div>
-  )
-}
+  enter = false,
+}: StaggerProps) => (
+  <div
+    className={className}
+    data-stagger={stagger}
+    data-delay={delay}
+    data-enter={enter || undefined}
+  >
+    {children}
+  </div>
+)
 
 export { Stagger }

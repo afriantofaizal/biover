@@ -60,34 +60,34 @@ const CoreMissionSection = (props: Props) => {
                 {/* === * HEADER * === */}
                 <Stagger 
                 className="mb-16 flex w-full flex-col items-center text-center"
-                stagger={0.18} delay={0.05} amount={0.3}>
+                stagger={0.18} delay={0.05}>
 
                     {/* EYEBROW */}
-                    <FadeUp controlled duration={0.7} distance={24} >
+                    <FadeUp duration={0.7} distance={24} >
                         <div className="mb-6 flex flex-col items-center gap-1.5">
-                            <span className="h-px w-36 bg-linear-to-r from-transparent via-blue-500 to-transparent translate-x-3" />
+                            <span className="h-px w-36 bg-linear-to-r from-transparent via-brand to-transparent translate-x-3" />
                                 <span
                                     className="
                                         text-lg
                                         font-medium
                                         uppercase
-                                        text-blue-500
+                                        text-brand-ink
                                     "
                                     >
                                     {eyebrow}
                                 </span>
-                            <span className="h-px w-36 bg-linear-to-r from-transparent via-blue-500 to-transparent -translate-x-3" />
+                            <span className="h-px w-36 bg-linear-to-r from-transparent via-brand to-transparent -translate-x-3" />
                         </div>
                     </FadeUp>
 
                     {/* TITLE */}
-                    <FadeUp controlled duration={0.8} distance={28} >
+                    <FadeUp duration={0.8} distance={28} >
                         <h2 className="max-w-2xl text-4xl font-semibold lg:text-6xl leading-tight text-pretty">
                             {title}
                         </h2>
                     </FadeUp>
 
-                    <FadeUp controlled duration={0.8} distance={28} >
+                    <FadeUp duration={0.8} distance={28} >
                         <p className="max-w-5xl mt-6 text-md font-medium text-muted-foreground lg:text-xl text-pretty">
                             {description}
                         </p>
@@ -97,11 +97,11 @@ const CoreMissionSection = (props: Props) => {
 
                 {/* === * MISSION METRICS * === */}
                 <Stagger 
-                    stagger={0.16} delay={0.1} amount={0.25}
+                    stagger={0.16} delay={0.1}
                     className="mx-auto mt-16 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 md:grid-cols-4"
                 >
                     {items.map((item) => (
-                        <FadeUp key={item.title} controlled duration={0.8} distance={36} className="h-full" >
+                        <FadeUp key={item.title} duration={0.8} distance={36} className="h-full" >
                             <div className="
                                     group
                                     flex
@@ -110,17 +110,17 @@ const CoreMissionSection = (props: Props) => {
                                     flex-col
                                     rounded-2xl
                                     border
-                                    border-blue-500/30
+                                    border-brand/30
                                     bg-background
-                                    hover:bg-blue-500/5
+                                    hover:bg-brand/5
                                     p-8
                                     items-center
                                     justify-center
                                     text-center
                                     transition-all
                                     duration-300
-                                    hover:border-blue-500">
-                                <h3 className="text-lg font-semibold text-blue-500 group-hover:scale-105 transition duration-200">{item.title}</h3>
+                                    hover:border-brand">
+                                <h3 className="text-lg font-semibold text-brand-ink group-hover:scale-105 transition duration-200">{item.title}</h3>
                                 <p className="mt-2 font-medium">{item.caption}</p>
                             </div>
                         </FadeUp>
@@ -130,10 +130,10 @@ const CoreMissionSection = (props: Props) => {
                 
                 {/* === * DIVIDER * === */}
                 <FadeUp
-                    duration={0.8} distance={20} delay={0.15} amount={0.3}
+                    duration={0.8} distance={20} delay={0.15}
                     className="mx-auto mt-32 flex w-full items-center justify-center gap-4"
                 >
-                    <span className="h-px w-full bg-linear-to-r from-transparent via-blue-500 to-transparent" />
+                    <span className="h-px w-full bg-linear-to-r from-transparent via-brand to-transparent" />
                 </FadeUp>
 
             </div>

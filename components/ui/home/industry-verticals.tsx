@@ -60,25 +60,25 @@ const IndustriesSection = (props: Props) => {
          * SECTION HEADER
          * ===================================================== */}
         <Stagger 
-          stagger={0.18} delay={0.05} amount={0.3}
+          stagger={0.18} delay={0.05}
           className="mb-16 flex w-full flex-col items-end text-right"
         >
 
           {/* EYEBROW */}
-          <FadeUp controlled duration={0.7} distance={24} >
+          <FadeUp duration={0.7} distance={24} >
             <div className="mb-6 flex flex-col items-center gap-1.5">
-              <span className="h-px w-44 translate-x-3 bg-linear-to-r from-transparent via-blue-500 to-transparent" />
+              <span className="h-px w-44 translate-x-3 bg-linear-to-r from-transparent via-brand to-transparent" />
 
-              <span className="text-lg font-medium uppercase text-blue-500">
+              <span className="text-lg font-medium uppercase text-brand-ink">
                 {eyebrow}
               </span>
 
-              <span className="-translate-x-3 h-px w-44 bg-linear-to-r from-transparent via-blue-500 to-transparent" />
+              <span className="-translate-x-3 h-px w-44 bg-linear-to-r from-transparent via-brand to-transparent" />
             </div>
           </FadeUp>
 
           {/* TITLE */}
-          <FadeUp controlled duration={0.8} distance={28} >
+          <FadeUp duration={0.8} distance={28} >
             <h2
               className="
                 font-heading
@@ -98,11 +98,11 @@ const IndustriesSection = (props: Props) => {
          * INDUSTRY CARDS
          * ===================================================== */}
         <Stagger 
-          stagger={0.2} delay={0.1} amount={0.25}
+          stagger={0.2} delay={0.1}
           className="mx-auto mt-16 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2"
         >
           {items.map((item) => (
-            <FadeUp key={item.title} controlled duration={0.8} distance={36} className="h-full" >
+            <FadeUp key={item.title} duration={0.8} distance={36} className="h-full" >
               <IndustryCard
                 item={item}
               />
@@ -147,7 +147,7 @@ const IndustryCard = ({ item }: IndustryCardProps) => {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       className="
-        group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-blue-500/10 p-8 transition-all duration-300
+        group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-brand/10 p-8 transition-all duration-300
       "
     >
       {/* =====================================================
@@ -168,7 +168,7 @@ const IndustryCard = ({ item }: IndustryCardProps) => {
           background: `
             radial-gradient(
               180px circle at var(--mouse-x) var(--mouse-y),
-              rgba(59, 130, 246, 0.8),
+              color-mix(in oklab, var(--brand) 80%, transparent),
               transparent 100%
             )
           `,
@@ -203,12 +203,12 @@ const IndustryCard = ({ item }: IndustryCardProps) => {
             items-center
             justify-center
             rounded-lg
-            bg-blue-500/10
-            text-blue-500
+            bg-brand/10
+            text-brand-ink
             transition-all
             duration-300
-            group-hover:bg-linear-to-b group-hover:from-blue-500 group-hover:to-blue-600
-            group-hover:text-white
+            group-hover:bg-action
+            group-hover:text-action-foreground
           "
         >
           {item.icon}

@@ -1,14 +1,17 @@
-import { Science_Gothic, Rajdhani, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Science_Gothic, Rajdhani } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/src/lib/utils"
-import { Toaster } from "@/components/ui/sonner"
+import { Navbar } from "@/components/ui/global/navbar"
 
 const scienceGothic = Science_Gothic({
   subsets: ["latin"],
   variable: "--font-heading",
   weight: ["400", "500", "600", "700"],
+  adjustFontFallback: false,
+  fallback: ["system-ui", "sans-serif"],
 })
 
 const rajdhani = Rajdhani({
@@ -17,10 +20,14 @@ const rajdhani = Rajdhani({
   weight: ["300", "400", "500", "600", "700"],
 })
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+export const metadata: Metadata = {
+  title: {
+    template: "%s | Biover",
+    default: "Biover | Trusted Biometric Solutions",
+  },
+  description:
+    "We are an independent provider of trusted biometric solutions for governments and enterprises.",
+}
 
 export default function RootLayout({
   children,
@@ -33,19 +40,21 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn(
         "scroll-smooth antialiased",
-        fontMono.variable,
         scienceGothic.variable,
         rajdhani.variable,
         "font-sans",
       )}
     >
       <body>
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-background px-4 py-3 font-medium text-foreground focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:px-4 focus:py-3"
+        >
+          Skip to main content
+        </a>
         <ThemeProvider>
+          <Navbar />
           {children}
-          <Toaster             
-            position="top-center"
-            richColors
-          />
         </ThemeProvider>
       </body>
     </html>
